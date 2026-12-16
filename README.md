@@ -18,7 +18,7 @@
 # Contexto y el objetivo del análisis
 ---
 
-## Telco Customer Churn
+## Brazilian E-Commerce Public Dataset by Olist
 
 Este es un conjunto de datos público brasileño de pedidos realizados en la tienda Olist. El conjunto de datos contiene información sobre 100.000 pedidos realizados entre 2016 y 2018 en varios mercados de Brasil. Sus características permiten visualizar un pedido desde múltiples dimensiones: desde el estado del pedido, precio, rendimiento de pago y de transporte hasta la ubicación del cliente, atributos del producto y, finalmente, las opiniones escritas por los clientes. También publicamos un conjunto de datos de geolocalización que relaciona los códigos postales brasileños con coordenadas lat/LNG.
 
@@ -33,3 +33,12 @@ Se trata de datos comerciales reales, han sido anonimizados, y las referencias a
 4.  Buscar relaciones revantes entre los datos disponibles.
 5.  Aplicar tres modelos de Machine Learnig.
 
+## Datos procesados
+
+Los archivos de `data/processed/` se guardan en CSV para poder abrirlos en Excel. El CSV no guarda los tipos de dato, así que al cargarlo se recuperan así:
+
+```python
+fechas = ["order_purchase_timestamp", "order_approved_at", "order_delivered_carrier_date",
+          "order_delivered_customer_date", "order_estimated_delivery_date"]
+orders_fe = pd.read_csv("data/processed/orders_fe.csv", parse_dates=fechas, dtype={"order_status": "category"})
+```
