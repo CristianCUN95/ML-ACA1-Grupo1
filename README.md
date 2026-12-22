@@ -14,6 +14,8 @@
 
 **CRISTIAN DARIO PINEDA RODRIGUEZ**- 1014266731
 
+**OSCAR DAVID CRUZ BUSTOS**- 1024530013
+
 ---
 # Contexto y el objetivo del análisis
 ---
