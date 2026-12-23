@@ -3,7 +3,7 @@ import pandas as pd
 import streamlit as st
 
 st.set_page_config(page_title="Alerta de mala reseña", layout="wide")
-paquete = st.cache_resource(joblib.load)("models/modelos.joblib")
+paquete = st.cache_resource(joblib.load)("modelos.joblib")
 pre = paquete["modelos"][paquete["mejor"]].named_steps["pre"]
 opciones = dict(zip(paquete["cat"], pre.named_transformers_["cat"].named_steps["onehotencoder"].categories_))
 
