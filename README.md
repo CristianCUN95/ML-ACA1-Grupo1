@@ -44,3 +44,13 @@ fechas = ["order_purchase_timestamp", "order_approved_at", "order_delivered_carr
           "order_delivered_customer_date", "order_estimated_delivery_date"]
 orders_fe = pd.read_csv("data/processed/orders_fe.csv", parse_dates=fechas, dtype={"order_status": "category"})
 ```
+
+Los archivos con fechas que crean los notebooks 02 y 04 se guardan con `date_format="%Y-%m-%d %H:%M:%S"`, para que todas las fechas queden con el mismo formato:
+
+| Archivo | Lo crea | Lo usa |
+|---------|---------|--------|
+| `orders_fe.csv` | 01 | 02 |
+| `orders_customers_reviews.csv` | 02 | 04 |
+| `order_products_sellers.csv` | 03 | 04 |
+| `master_table.csv` | 04 | 05 |
+| `dataset_modelo.csv` | 04 | 06 |
