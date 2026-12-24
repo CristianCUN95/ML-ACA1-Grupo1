@@ -56,6 +56,7 @@ def cargar_predicciones():
     return pd.read_csv(ARCHIVO_PREDICCIONES)
 
 
+<<<<<<< HEAD
 paquete = cargar_modelos()
 modelos = paquete["modelos"]
 umbrales = paquete["umbrales"]
@@ -371,3 +372,12 @@ with pestana_modelo:
             color=COLORES[nombre], height=360, x_label="", y_label="Peso",
         )
         st.caption(nota)
+=======
+st.subheader("Comparación de modelos (datos de prueba)")
+tabla = paquete["metricas"][["PR_AUC", "ROC_AUC", "precision", "recall", "F1"]]
+st.dataframe(tabla.round(3))
+ax = tabla[["precision", "recall", "F1"]].plot.bar(rot=0, figsize=(9, 3.5))
+ax.set_ylim(0, 0.35)
+ax.set_xlabel("")
+st.pyplot(ax.figure)
+>>>>>>> c5196e67becc6aa3c6eac5c2fcfa60d9f7189f63
