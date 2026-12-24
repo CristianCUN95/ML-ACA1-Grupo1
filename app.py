@@ -6,7 +6,7 @@ import pandas as pd
 import streamlit as st
 
 CARPETA = Path(__file__).parent
-ARCHIVO_PREDICCIONES = CARPETA / "predicciones_prueba.csv"
+ARCHIVO_PREDICCIONES = CARPETA / "data" / "processed" / "predicciones_prueba.csv"
 
 # Cada modelo conserva su color en todas las gráficas
 COLORES = {
