@@ -65,4 +65,7 @@ st.caption("El puntaje sirve para ordenar pedidos por riesgo; no es una probabil
 st.subheader("Comparación de modelos (datos de prueba)")
 tabla = paquete["metricas"][["PR_AUC", "ROC_AUC", "precision", "recall", "F1"]]
 st.dataframe(tabla.round(3))
-st.bar_chart(tabla[["precision", "recall", "F1"]], stack=False)
+ax = tabla[["precision", "recall", "F1"]].plot.bar(rot=0, figsize=(9, 3.5))
+ax.set_ylim(0, 0.35)
+ax.set_xlabel("")
+st.pyplot(ax.figure)
